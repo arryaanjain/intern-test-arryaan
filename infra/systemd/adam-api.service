@@ -1,0 +1,18 @@
+[Unit]
+Description=Course Guide Assistant FastAPI Service (Uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/blackwing.tech/production/intern-test-arryaan/api
+EnvironmentFile=/var/www/blackwing.tech/production/intern-test-arryaan/api/.env
+ExecStart=/var/www/blackwing.tech/production/intern-test-arryaan/api/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
